@@ -95,6 +95,11 @@ def disruella(
 
         if not test:
             shutdown_command = shutil.which("shutdown")
+            if shutdown_command is None:
+                disruella_message = "disruella: The shutdown command was not found"
+                disruella_log.error(disruella_message)
+                sys.exit(disruella_message)
+
             subprocess.run(  # noqa: S603
                 [shutdown_command, "-r", "now", "Initialised by disruella"],
                 shell=False,
